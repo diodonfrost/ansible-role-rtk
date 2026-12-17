@@ -8,7 +8,7 @@ Requirements
 ------------
 
 This role requires:
-- Ansible 2.10 or higher
+- Ansible 2.19 or higher
 - Python 3.x
 - tar and gzip (Linux/macOS) or the zip format support (Windows) for extracting the rtk binary
 - Internet access to download rtk from GitHub releases
