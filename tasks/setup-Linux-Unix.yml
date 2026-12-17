@@ -37,7 +37,7 @@
   ansible.builtin.get_url:
     url: "{{ rtk_pkg_url }}"
     dest: "/tmp/rtk_{{ _rtk_version_to_install }}.tar.gz"
-    checksum: "{{ ('sha256:' + rtk_checksum_url) if rtk_checksum_verify else omit }}"
+    checksum: "{{ ('sha256:' + rtk_checksum_url) if rtk_checksum_verify | bool else omit }}"
     mode: '0644'
   check_mode: false
   when: (_rtk_version_to_install | replace('v', '')) not in (rtk_installed_version.stdout | default('empty'))

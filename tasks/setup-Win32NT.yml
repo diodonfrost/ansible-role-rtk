@@ -34,8 +34,8 @@
   ansible.windows.win_get_url:
     url: "{{ rtk_pkg_url }}"
     dest: "%TEMP%\\rtk-{{ _rtk_target_map[ansible_facts['architecture']] }}.zip"
-    checksum_url: "{{ rtk_checksum_url if rtk_checksum_verify else omit }}"
-    checksum_algorithm: "{{ 'sha256' if rtk_checksum_verify else omit }}"
+    checksum_url: "{{ rtk_checksum_url if rtk_checksum_verify | bool else omit }}"
+    checksum_algorithm: "{{ 'sha256' if rtk_checksum_verify | bool else omit }}"
   check_mode: false
   when: (_rtk_version_to_install | replace('v', '')) not in (rtk_installed_version.stdout_lines | default(['empty']) | first)
 
