@@ -46,6 +46,7 @@
   ansible.builtin.unarchive:
     src: "/tmp/rtk_{{ _rtk_version_to_install }}.tar.gz"
     dest: "{{ rtk_path }}"
+    owner: root
     remote_src: true
     mode: u+x,g+x,o+x
   when: (_rtk_version_to_install | replace('v', '')) not in (rtk_installed_version.stdout | default('empty'))
