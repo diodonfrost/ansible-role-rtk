@@ -3,3 +3,4 @@
   hosts: all
   roles:
     - role: diodonfrost.rtk
+      rtk_version: "{{ lookup('env', 'rtk_version') | default('latest', true) }}"

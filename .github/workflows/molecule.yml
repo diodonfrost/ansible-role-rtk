@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.image }}
+    name: ${{ matrix.image }} rtk ${{ matrix.rtk_version }}
     runs-on: ubuntu-latest
     env:
       docker_namespace: ghcr.io/diodonfrost
@@ -29,6 +29,11 @@ jobs:
           - opensuse:16.0
           - archlinux:latest
           - alpine:latest
+        rtk_version:
+          - v1.4.0
+        include:
+          - image: ubuntu:26.04
+            rtk_version: latest
 
     steps:
       - name: Checkout repository
@@ -49,9 +54,11 @@ jobs:
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          rtk_version: ${{ matrix.rtk_version }}
 
       - name: Test Ansible role with check_mode enable
         run: molecule check
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          rtk_version: ${{ matrix.rtk_version }}
