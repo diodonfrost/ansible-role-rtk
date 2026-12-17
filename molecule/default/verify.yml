@@ -12,3 +12,12 @@
         that:
           - rtk_result.rc == 0
         success_msg: "All tests passed"
+      when: lookup('env', 'rtk_version') == "latest"
+
+    - name: Linux | Verify commands outputs
+      ansible.builtin.assert:
+        that:
+          - rtk_result.rc == 0
+          - lookup('env', 'rtk_version') | regex_replace('^v', '') in rtk_result.stdout
+        success_msg: "All tests passed"
+      when: lookup('env', 'rtk_version') != "latest"
